@@ -3,8 +3,8 @@
 Tugas Proyek MK Berpikir Komputasional dan Pengenalan Pemrograman, Kelompok 20.
 
 ## Anggota
-- Slamet Arga Wijaya- 103032600175
-- [Nama Anggota 2] - [NIM]
+- Slamet Arga Wijaya - 103032600175
+- James Jayasena - 103032600200
 
 ## Fitur
 1. Catat minum air
