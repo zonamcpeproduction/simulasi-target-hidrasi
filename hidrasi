@@ -1,0 +1,82 @@
+package main
+
+import "fmt"
+
+type SesiHidrasi struct {
+	Nama       string
+	TargetMl   float64
+	AwalMl     float64
+	TotalMl    float64
+	TotalCatat int
+	TotalKorek int
+}
+
+func bacaBaris() string {
+	var hasil string
+	var ch byte
+	for {
+		n, err := fmt.Scanf("%c", &ch)
+		if err != nil || n == 0 || ch == '\n' {
+			break
+		}
+		if ch != '\r' {
+			hasil += string(ch)
+		}
+	}
+	return hasil
+}
+
+func mintaNama() string {
+	fmt.Print("Masukkan nama pengguna: ")
+	nama := bacaBaris()
+	if nama == "" {
+		return "Pengguna"
+	}
+	return nama
+}
+
+func mintaAngka(pesan string, batasBawah float64, batasAtas float64, bolehSamaBawah bool) float64 {
+	for {
+		fmt.Print(pesan)
+		teks := bacaBaris()
+
+		var nilai float64
+		var sisa byte
+		n, _ := fmt.Sscanf(teks, "%f%c", &nilai, &sisa)
+		if n != 1 {
+			fmt.Println("Error: masukkan angka yang valid.")
+			continue
+		}
+
+		validBawah := nilai > batasBawah
+		if bolehSamaBawah {
+			validBawah = nilai >= batasBawah
+		}
+		if !validBawah || nilai > batasAtas {
+			fmt.Printf("Error: angka harus di rentang %.0f sampai %.0f.\n", batasBawah, batasAtas)
+			continue
+		}
+		return nilai
+	}
+}
+
+func mintaKonfirmasi(pesan string) bool {
+	for {
+		fmt.Print(pesan)
+		jawab := bacaBaris()
+		if jawab == "y" || jawab == "Y" {
+			return true
+		} else if jawab == "n" || jawab == "N" {
+			return false
+		} else {
+			fmt.Println("Error: balas dengan y atau n.")
+		}
+	}
+}
+
+func (s *SesiHidrasi) catatMinum() {
+	jumlah := mintaAngka("Jumlah minum (1 - 5000 ml): ", 0, 5000, false)
+	s.TotalMl += jumlah
+	s.TotalCatat++
+	fmt.Printf("Tercatat! Total air sekarang: %.0f ml\n", s.TotalMl)
+}
