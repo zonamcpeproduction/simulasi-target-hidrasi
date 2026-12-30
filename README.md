@@ -13,4 +13,9 @@ Tugas Proyek MK Berpikir Komputasional dan Pengenalan Pemrograman, Kelompok 20.
 4. Ringkasan akhir
 
 ## Cara Menjalankan
-go run dehidrasi.go
+## Menjalankan Program
+
+```bash
+git clone [https://github.com/zonamcpeproduction/simulasi-target-hidrasi.git](https://github.com/zonamcpeproduction/simulasi-target-hidrasi.git)
+cd simulasi-target-hidrasi
+go run hidrasi.go
